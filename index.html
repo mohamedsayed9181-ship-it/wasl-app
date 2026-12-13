@@ -243,5 +243,16 @@ function secretClick(){
 }
 renderServices(); render();
 </script>
+<script>
+document.addEventListener('click', function(e){
+  if(e.target.textContent.includes('إنشاء حساب')){
+    e.target.disabled = true;
+    setTimeout(function(){
+      alert('تم التسجيل بنجاح ✅');
+      e.target.disabled = false;
+    }, 500);
+  }
+});
+</script>
 </body>
 </html>
