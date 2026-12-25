@@ -254,5 +254,54 @@ document.addEventListener('click', function(e){
   }
 });
 </script>
-</body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb = supabase.createClient(
+  "https://htbnvknawzksnflwtsmm.supabase.co",
+  "sb_publishable_gsakt9u0k4Y3AcYKSIJUeg_PT1i9yD3"
+);
+
+// أول ما الصفحة تفتح: هات مقدمي الخدمة من Supabase
+(async () => {
+  const { data } = await sb.from("providers").select("*");
+  if (!data || !data.length) return;
+  let users = JSON.parse(localStorage.getItem("wasl_users") || "[]");
+  let added = false;
+  data.forEach(p => {
+    if (!users.find(u => u.phone === p.phone)) {
+      users.push({name:p.name, phone:p.phone, pass:"", type:"provider",
+        job:p.job, area:p.area, price:"", photo:p.image||"",
+        online:true, rating:p.rating||"5.0"});
+      added = true;
+    }
+  });
+  if (added) {
+    localStorage.setItem("wasl_users", JSON.stringify(users));
+    if (!sessionStorage.getItem("wasl_loaded")) {
+      sessionStorage.setItem("wasl_loaded","1");
+      location.reload();
+    }
+  }
+})();
+
+// لما حد يسجل كمقدم خدمة: ابعته لـ Supabase
+const oldSet = localStorage.setItem.bind(localStorage);
+localStorage.setItem = function(k, v) {
+  if (k === "wasl_users") {
+    try {
+      const oldU = JSON.parse(localStorage.getItem(k) || "[]");
+      const newU = JSON.parse(v);
+      newU.filter(u => !oldU.find(o => o.phone === u.phone))
+        .filter(u => u.type === "provider" || u.job)
+        .forEach(u => {
+          sb.from("providers").insert({
+            name:u.name, phone:u.phone, job:u.job||"",
+            area:u.area||"", image:u.photo||"", rating:"5.0"
+          }).then(r => console.log("Supabase:", r.error || "saved"));
+        });
+    } catch(e) {}
+  }
+  oldSet(k, v);
+};
+</script></body>
 </html>
