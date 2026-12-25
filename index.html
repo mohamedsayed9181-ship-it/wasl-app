@@ -269,7 +269,7 @@ const sb = supabase.createClient(
   let added = false;
   data.forEach(p => {
     if (!users.find(u => u.phone === p.phone)) {
-      users.push({name:p.name, phone:p.phone, pass:"", type:"provider",
+      users.push({name:p.name, phone:p.phone, pass:"", type:"worker",
         job:p.job, area:p.area, price:"", photo:p.image||"",
         online:true, rating:p.rating||"5.0"});
       added = true;
@@ -292,7 +292,7 @@ localStorage.setItem = function(k, v) {
       const oldU = JSON.parse(localStorage.getItem(k) || "[]");
       const newU = JSON.parse(v);
       newU.filter(u => !oldU.find(o => o.phone === u.phone))
-        .filter(u => u.type === "provider" || u.job)
+        .filter(u => u.type === "worker" || u.job)
         .forEach(u => {
           sb.from("providers").insert({
             name:u.name, phone:u.phone, job:u.job||"",
