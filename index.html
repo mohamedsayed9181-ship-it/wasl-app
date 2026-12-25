@@ -139,7 +139,16 @@ let orders = JSON.parse(localStorage.getItem('wasl_orders')||'[]');
 let userType='worker'; let isOnline=true;
 let jobs=['سباك','كهربائي','نجار','نقاش','فني تكييف','فني دش و سات','حداد','مبيض محارة'];
 let icons={'سباك':'🔧','كهربائي':'⚡','نجار':'🪚','نقاش':'🎨','فني تكييف':'❄️','فني دش و سات':'📡','حداد':'🔨','مبيض محارة':'🧱'};
-function save(){localStorage.setItem('wasl_users',JSON.stringify(users)); localStorage.setItem('wasl_orders',JSON.stringify(orders))}
+function save(){localStorage.setItem('wasl_users',JSON.stringify(users)); localStorage.setItem('wasl_orders',JSON.stringify(orders))}const seedWorkers=[
+{id:1,type:'worker',name:'أحمد محمد',phone:'01000000001',address:'البراجيل',job:'سباك',area:'البراجيل',photo:'https://via.placeholder.com/150',online:true,rating:4.8,ratings:10,blocked:false},
+{id:2,type:'worker',name:'محمود علي',phone:'01000000002',address:'أوسيم',job:'كهربائي',area:'أوسيم',photo:'https://via.placeholder.com/150',online:true,rating:4.7,ratings:8,blocked:false},
+{id:3,type:'worker',name:'كريم حسن',phone:'01000000003',address:'إمبابة',job:'نجار',area:'إمبابة',photo:'https://via.placeholder.com/150',online:true,rating:4.9,ratings:12,blocked:false},
+{id:4,type:'worker',name:'سامح إبراهيم',phone:'01000000004',address:'المهندسين',job:'نقاش',area:'المهندسين',photo:'https://via.placeholder.com/150',online:true,rating:4.6,ratings:6,blocked:false}
+];
+seedWorkers.forEach(w=>{
+  if(!users.some(u=>u.phone==w.phone)) users.push(w);
+});
+localStorage.setItem('wasl_users',JSON.stringify(users));
 function fileToBase64(f){return new Promise(res=>{if(!f) return res(''); let r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(f)})}
 function setType(t){userType=t; document.getElementById('tabW').classList.toggle('active',t=='worker'); document.getElementById('tabC').classList.toggle('active',t=='client'); document.getElementById('workerFields').style.display=t=='worker'?'block':'none'; document.getElementById('clientFields').style.display=t=='client'?'block':'none'}
 function setOnline(v){isOnline=v; document.getElementById('btnOnline').className=v?'on':''; document.getElementById('btnOffline').className=!v?'off':''}
