@@ -288,8 +288,7 @@ const sb = supabase.createClient(
     localStorage.setItem("wasl_users", JSON.stringify(users));
     if (!sessionStorage.getItem("wasl_loaded")) {
       sessionStorage.setItem("wasl_loaded","1");
-      location.reload();
-    }
+    }console.log("synced");
   }
 })();
 
