@@ -293,8 +293,55 @@ const sb = supabase.createClient(
   }
 })();
 
-// لما حد يسجل كمقدم خدمة: ابعته لـ Supabase
-const oldSet = localStorage.setItem.bind(localStorage);
+// لما حد يسجل كمقدم خدمة: ابعته لـ Supabase<script>
+// إصلاح المزامنة: قاعدة البيانات هي المصدر الأساسي
+(function () {
+  const KEY = "wasl_users";
+
+  // 1) لما تمسح صنايعي من الموقع، يتمسح من قاعدة البيانات كمان
+  const prevSet = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function (k, v) {
+    if (k === KEY) {
+      try {
+        const oldU = JSON.parse(localStorage.getItem(KEY) || "[]");
+        const newU = JSON.parse(v);
+        const removed = oldU.filter(
+          o => (o.type === "worker" || o.job) &&
+               !newU.find(n => n.phone === o.phone)
+        );
+        removed.forEach(o => {
+          sb.from("providers").delete().eq("phone", o.phone)
+            .then(() => location.reload());
+        });
+      } catch (e) {}
+    }
+    prevSet(k, v);
+  };
+
+  // 2) عند فتح الموقع، القائمة تتاخد من قاعدة البيانات بس
+  //    كده اللي اتمسح ميرجعش، والتجريبيين يختفوا
+  sb.from("providers").select("*").then(({ data, error }) => {
+    if (error || !data) return;
+    const current = JSON.parse(localStorage.getItem(KEY) || "[]");
+    const clients = current.filter(u => u.type !== "worker" && !u.job);
+    const workers = data.map(p => ({
+      name: p.name, phone: p.phone, job: p.job,
+      area: p.area, photo: p.image, rating: p.rating,
+      type: "worker"
+    }));
+    const merged = JSON.stringify([...clients, ...workers]);
+    if (merged !== localStorage.getItem(KEY)) {
+      oldSet(KEY, merged);
+      if (!sessionStorage.getItem("wasl_synced")) {
+        sessionStorage.setItem("wasl_synced", "1");
+        location.reload();
+      }
+    }
+  });
+})();
+</script>  
+<script>
+  const oldSet = localStorage.setItem.bind(localStorage);
 localStorage.setItem = function(k, v) {
   if (k === "wasl_users") {
     try {
@@ -312,5 +359,25 @@ localStorage.setItem = function(k, v) {
   }
   oldSet(k, v);
 };
-</script></body>
+</script>
+  <script>
+// المسح يوصل لقاعدة البيانات
+(function () {
+  const prev = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function (k, v) {
+    if (k === "wasl_users") {
+      try {
+        const oldU = JSON.parse(localStorage.getItem(k) || "[]");
+        const newU = JSON.parse(v);
+        oldU
+          .filter(o => (o.type === "worker" || o.job) &&
+                       !newU.find(n => n.phone === o.phone))
+          .forEach(o => sb.from("providers").delete().eq("phone", o.phone));
+      } catch (e) {}
+    }
+    prev(k, v);
+  };
+})();
+</script>
+</body>
 </html>
