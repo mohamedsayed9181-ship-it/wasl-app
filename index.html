@@ -309,8 +309,7 @@ const sb = supabase.createClient(
                !newU.find(n => n.phone === o.phone)
         );
         removed.forEach(o => {
-          sb.from("providers").delete().eq("phone", o.phone)
-            .then(() => location.reload());
+            console.log("skip delete", o.phone);
         });
       } catch (e) {}
     }
@@ -333,7 +332,7 @@ const sb = supabase.createClient(
       oldSet(KEY, merged);
       if (!sessionStorage.getItem("wasl_synced")) {
         sessionStorage.setItem("wasl_synced", "1");
-        location.reload();
+       console.log("synced");
       }
     }
   });
