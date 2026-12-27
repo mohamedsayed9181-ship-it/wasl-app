@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -80,7 +79,6 @@ header{background:#0a2a4a;color:#fff;padding:14px 16px;display:flex;justify-cont
 <button onclick="openMyStatus()">🟢 حالتي</button>
 <button onclick="openMyOrders()">📋 طلباتي</button>
 </div>
-
 <div class="modal" id="regModal"><div class="modalBox">
 <h2>انضم لواصل</h2>
 <div class="tabs"><button id="tabW" class="active" onclick="setType('worker')">انا صنايعي</button><button id="tabC" onclick="setType('client')">انا عميل</button></div>
@@ -98,7 +96,6 @@ header{background:#0a2a4a;color:#fff;padding:14px 16px;display:flex;justify-cont
 <button class="primary" onclick="saveUser()">سجل دلوقتي ✅</button>
 <button class="closeBtn" onclick="closeModal('regModal')">الغاء</button>
 </div></div>
-
 <div class="modal" id="orderModal"><div class="modalBox">
 <h2 id="orderTitle">اطلب صنايعي</h2>
 <label>اسمك</label><input id="oName" placeholder="اسمك">
@@ -110,7 +107,6 @@ header{background:#0a2a4a;color:#fff;padding:14px 16px;display:flex;justify-cont
 <p id="workerPhoneShow" style="text-align:center;font-weight:800;margin-top:10px"></p>
 <button class="closeBtn" onclick="closeModal('orderModal')">الغاء</button>
 </div></div>
-
 <div class="modal" id="statusModal"><div class="modalBox">
 <h2>غير حالتك</h2>
 <label>رقم موبايلك اللي سجلت بيه</label><input id="myPhone" placeholder="01xxxxxxxxx">
@@ -118,13 +114,11 @@ header{background:#0a2a4a;color:#fff;padding:14px 16px;display:flex;justify-cont
 <p style="font-size:12px;color:#888;margin-top:10px">لما تبقى اوفلاين محدش هيعرف يطلبك.</p>
 <button class="closeBtn" onclick="closeModal('statusModal')">اقفل</button>
 </div></div>
-
 <div class="modal" id="myOrdersModal"><div class="modalBox">
 <h2>طلباتي 📋</h2>
 <div id="myOrdersList"></div>
 <button class="closeBtn" onclick="closeModal('myOrdersModal')">اقفل</button>
 </div></div>
-
 <div class="modal" id="ownerModal"><div class="modalBox">
 <h2>لوحة صاحب المشروع 🔒</h2>
 <p id="ownerStats" style="font-size:13px;color:#666"></p>
@@ -132,23 +126,13 @@ header{background:#0a2a4a;color:#fff;padding:14px 16px;display:flex;justify-cont
 <h3 style="margin:12px 0 8px">الصنايعية</h3><div id="ownerList"></div>
 <button class="closeBtn" onclick="closeModal('ownerModal')">اقفل</button>
 </div></div>
-
 <script>
 let users = JSON.parse(localStorage.getItem('wasl_users')||'[]');
 let orders = JSON.parse(localStorage.getItem('wasl_orders')||'[]');
 let userType='worker'; let isOnline=true;
 let jobs=['سباك','كهربائي','نجار','نقاش','فني تكييف','فني دش و سات','حداد','مبيض محارة'];
 let icons={'سباك':'🔧','كهربائي':'⚡','نجار':'🪚','نقاش':'🎨','فني تكييف':'❄️','فني دش و سات':'📡','حداد':'🔨','مبيض محارة':'🧱'};
-function save(){localStorage.setItem('wasl_users',JSON.stringify(users)); localStorage.setItem('wasl_orders',JSON.stringify(orders))}const seedWorkers=[
-{id:1,type:'worker',name:'أحمد محمد',phone:'01000000001',address:'البراجيل',job:'سباك',area:'البراجيل',photo:'https://via.placeholder.com/150',online:true,rating:4.8,ratings:10,blocked:false},
-{id:2,type:'worker',name:'محمود علي',phone:'01000000002',address:'أوسيم',job:'كهربائي',area:'أوسيم',photo:'https://via.placeholder.com/150',online:true,rating:4.7,ratings:8,blocked:false},
-{id:3,type:'worker',name:'كريم حسن',phone:'01000000003',address:'إمبابة',job:'نجار',area:'إمبابة',photo:'https://via.placeholder.com/150',online:true,rating:4.9,ratings:12,blocked:false},
-{id:4,type:'worker',name:'سامح إبراهيم',phone:'01000000004',address:'المهندسين',job:'نقاش',area:'المهندسين',photo:'https://via.placeholder.com/150',online:true,rating:4.6,ratings:6,blocked:false}
-];
-seedWorkers.forEach(w=>{
-  if(!users.some(u=>u.phone==w.phone)) users.push(w);
-});
-localStorage.setItem('wasl_users',JSON.stringify(users));
+function save(){localStorage.setItem('wasl_users',JSON.stringify(users)); localStorage.setItem('wasl_orders',JSON.stringify(orders))}
 function fileToBase64(f){return new Promise(res=>{if(!f) return res(''); let r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(f)})}
 function setType(t){userType=t; document.getElementById('tabW').classList.toggle('active',t=='worker'); document.getElementById('tabC').classList.toggle('active',t=='client'); document.getElementById('workerFields').style.display=t=='worker'?'block':'none'; document.getElementById('clientFields').style.display=t=='client'?'block':'none'}
 function setOnline(v){isOnline=v; document.getElementById('btnOnline').className=v?'on':''; document.getElementById('btnOffline').className=!v?'off':''}
@@ -168,7 +152,7 @@ if(userType=='worker'){
 }
 users.push({id:Date.now(),type:userType,name,phone,address,job,area,photo:photo||'https://via.placeholder.com/150',idImg,online:userType=='worker'?isOnline:true,rating:5,ratings:0,blocked:false});
 if(userType=='client'){ localStorage.setItem('wasl_current_client', JSON.stringify({name,phone,address})); }
-save(); closeModal('regModal'); render(); alert('تم التسجيل بنجاح ✅'); document.getElementById('rName').value=''; document.getElementById('rPhone').value=''; document.getElementById('rAddress').value=''; document.getElementById('rArea').value='';
+save(); closeModal('regModal'); render(); alert('تم التسجيل بنجاح ✅');
 }
 function renderServices(){
 let h=''; jobs.forEach(j=>{h+=`<div class="srv" onclick="pickJob('${j}')"><div>${icons[j]||'🛠️'}</div><b>${j}</b></div>`}); document.getElementById('services').innerHTML=h;
@@ -185,7 +169,7 @@ let fj=document.getElementById('filterJob').value, fa=document.getElementById('f
 let list=users.filter(u=>u.type=='worker'&&!u.blocked);
 if(fj) list=list.filter(u=>u.job==fj);
 if(fa){
-  list=list.filter(u=>u.area.includes(fa)||fa.includes(u.area));
+  list=list.filter(u=>(u.area||'').includes(fa)||fa.includes(u.area||''));
   if(list.length==0){
     document.getElementById('workersList').innerHTML=`<div class="empty"><div style="font-size:40px">😔</div><h3 style="margin:10px 0">مفيش صنايعي في منطقة ${fa}</h3><p>تحب نجيبلك صنايعي من اي منطقة تانية؟</p><button onclick="showAllAreas()" style="background:#0a2a4a;color:#fff;border:0;padding:12px 20px;border-radius:12px;font-weight:800;margin-top:12px;cursor:pointer">اعرض كل المناطق</button></div>`;
     return;
@@ -194,7 +178,7 @@ if(fa){
 list.sort((a,b)=>(b.online-a.online));
 let el=document.getElementById('workersList');
 if(!list.length){el.innerHTML='<div class="empty">لسه مفيش صنايعية هنا<br>سجل كصنايعي و كن اول واحد في منطقتك</div>';return}
-el.innerHTML=list.map(u=>`<div class="card"><div style="position:relative"><img src="${u.photo}"><span class="dot ${u.online?'online':'offline'}"></span></div><div style="flex:1"><h3>${u.name} ${u.online?'🟢 متاح':'⚪ مش متاح'}</h3><p>${icons[u.job]||'🛠️'} ${u.job} | 📍 ${u.area}</p><p>🏠 ${u.address}</p><p>📞 ${u.phone}</p><p><span class="badge">⭐ ${u.rating.toFixed(1)} (${u.ratings} تقييم)</span></p><div class="cardBtns">${u.online?`<a class="wa" target="_blank" href="https://wa.me/2${u.phone}">واتساب</a><a class="call" href="tel:${u.phone}">📞 اتصال</a><button class="order" onclick="openOrder(${u.id})">اطلب دلوقتي</button>`:`<button disabled style="background:#ddd">مش متاح دلوقتي</button>`}<button onclick="rate(${u.id})">⭐ قيم</button></div></div></div>`).join('');
+el.innerHTML=list.map(u=>`<div class="card"><div style="position:relative"><img src="${u.photo}"><span class="dot ${u.online?'online':'offline'}"></span></div><div style="flex:1"><h3>${u.name} ${u.online?'🟢 متاح':'⚪ مش متاح'}</h3><p>${icons[u.job]||'🛠️'} ${u.job} | 📍 ${u.area}</p><p>🏠 ${u.address||''}</p><p>📞 ${u.phone}</p><p><span class="badge">⭐ ${(parseFloat(u.rating)||5).toFixed(1)} (${u.ratings||0} تقييم)</span></p><div class="cardBtns">${u.online?`<a class="wa" target="_blank" href="https://wa.me/2${u.phone}">واتساب</a><a class="call" href="tel:${u.phone}">📞 اتصال</a><button class="order" onclick="openOrder('${u.id}')">اطلب دلوقتي</button>`:`<button disabled style="background:#ddd">مش متاح دلوقتي</button>`}<button onclick="rate('${u.id}')">⭐ قيم</button></div></div></div>`).join('');
 }
 let currentOrderId=null;
 function openOrder(id){
@@ -241,7 +225,7 @@ function openOwner(){
 let list=users.filter(u=>u.type=='worker');
 document.getElementById('ownerStats').innerText=`عدد الصنايعية: ${list.length} | العملاء: ${users.filter(u=>u.type=='client').length} | الطلبات: ${orders.length}`;
 document.getElementById('ownerOrders').innerHTML = orders.length ? orders.map(o=>`<div style="background:#f7f7f7;padding:10px;border-radius:12px;margin-bottom:8px;font-size:13px"><b>${o.clientName} طلب ${o.job} من ${o.workerName}</b><br>📍 ${o.address}<br>📞 عميل: ${o.clientPhone} | صنايعي: ${o.workerPhone}<br>📝 ${o.desc||''}<br><span style="color:#888">${o.date}</span></div>`).join('') : '<p>لسه مفيش طلبات</p>';
-document.getElementById('ownerList').innerHTML=list.map(u=>`<div class="card"><img src="${u.photo}" style="width:60px;height:60px"><div style="flex:1"><h3>${u.name} - ${u.job}</h3><p>📍 ${u.area} | 📞 ${u.phone}</p><p>🏠 ${u.address}</p><p>${u.online?'🟢 اونلاين':'⚪ اوفلاين'} | ⭐ ${u.rating.toFixed(1)}</p>${u.idImg?`<img class="ownerId" src="${u.idImg}">`:''}<div class="cardBtns"><button onclick="toggleOnline(${u.id})">${u.online?'خليه اوفلاين':'خليه اونلاين'}</button><button class="block" onclick="blockUser(${u.id})">بلوك</button><button class="del" onclick="delUser(${u.id})">مسح</button></div></div></div>`).join('')||'<p>لسه مفيش صنايعية</p>';
+document.getElementById('ownerList').innerHTML=list.map(u=>`<div class="card"><img src="${u.photo}" style="width:60px;height:60px"><div style="flex:1"><h3>${u.name} - ${u.job}</h3><p>📍 ${u.area} | 📞 ${u.phone}</p><p>🏠 ${u.address||''}</p><p>${u.online?'🟢 اونلاين':'⚪ اوفلاين'} | ⭐ ${(parseFloat(u.rating)||5).toFixed(1)}</p>${u.idImg?`<img class="ownerId" src="${u.idImg}">`:''}<div class="cardBtns"><button onclick="toggleOnline('${u.id}')">${u.online?'خليه اوفلاين':'خليه اونلاين'}</button><button class="block" onclick="blockUser('${u.id}')">بلوك</button><button class="del" onclick="delUser('${u.id}')">مسح</button></div></div></div>`).join('')||'<p>لسه مفيش صنايعية</p>';
 document.getElementById('ownerModal').classList.add('open');
 }
 let clicks=0;
@@ -252,129 +236,46 @@ function secretClick(){
 }
 renderServices(); render();
 </script>
-<script>
-document.addEventListener('click', function(e){
-  if(e.target.textContent.includes('إنشاء حساب')){
-    e.target.disabled = true;
-    setTimeout(function(){
-      alert('تم التسجيل بنجاح ✅');
-      e.target.disabled = false;
-    }, 500);
-  }
-});
-</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const sb = supabase.createClient(
   "https://htbnvknawzksnflwtsmm.supabase.co",
   "sb_publishable_gsakt9u0k4Y3AcYKSIJUeg_PTii9yDJ"
 );
-
-// أول ما الصفحة تفتح: هات مقدمي الخدمة من Supabase
-(async () => {
-  const { data } = await sb.from("providers").select("*");
-  if (!data || !data.length) return;
-  let users = JSON.parse(localStorage.getItem("wasl_users") || "[]");
-  let added = false;
-  data.forEach(p => {
-    if (!users.find(u => u.phone === p.phone)) {
-      users.push({name:p.name, phone:p.phone, pass:"", type:"worker",
-        job:p.job, area:p.area, price:"", photo:p.image||"",
-        online:true, rating:p.rating||"5.0"});
-      added = true;
-    }
-  });
-  if (added) {
-    localStorage.setItem("wasl_users", JSON.stringify(users));
-    if (!sessionStorage.getItem("wasl_loaded")) {
-      sessionStorage.setItem("wasl_loaded","1");
-    }console.log("synced");
-  }
-})();
-
-// لما حد يسجل كمقدم خدمة: ابعته لـ Supabase<script>
-// إصلاح المزامنة: قاعدة البيانات هي المصدر الأساسي
-(function () {
-  const KEY = "wasl_users";
-
-  // 1) لما تمسح صنايعي من الموقع، يتمسح من قاعدة البيانات كمان
-  const prevSet = localStorage.setItem.bind(localStorage);
-  localStorage.setItem = function (k, v) {
-    if (k === KEY) {
-      try {
-        const oldU = JSON.parse(localStorage.getItem(KEY) || "[]");
-        const newU = JSON.parse(v);
-        const removed = oldU.filter(
-          o => (o.type === "worker" || o.job) &&
-               !newU.find(n => n.phone === o.phone)
-        );
-        removed.forEach(o => {
-            console.log("skip delete", o.phone);
-        });
-      } catch (e) {}
-    }
-    prevSet(k, v);
-  };
-
-  // 2) عند فتح الموقع، القائمة تتاخد من قاعدة البيانات بس
-  //    كده اللي اتمسح ميرجعش، والتجريبيين يختفوا
-  sb.from("providers").select("*").then(({ data, error }) => {
-    if (error || !data) return;
-    const current = JSON.parse(localStorage.getItem(KEY) || "[]");
-    const clients = current.filter(u => u.type !== "worker" && !u.job);
-    const workers = data.map(p => ({
-      name: p.name, phone: p.phone, job: p.job,
-      area: p.area, photo: p.image, rating: p.rating,
-      type: "worker"
-    }));
-    const merged = JSON.stringify([...clients, ...workers]);
-    if (merged !== localStorage.getItem(KEY)) {
-      oldSet(KEY, merged);
-      if (!sessionStorage.getItem("wasl_synced")) {
-        sessionStorage.setItem("wasl_synced", "1");
-       console.log("synced");
-      }
-    }
-  });
-})();
-</script>  
-<script>
-  const oldSet = localStorage.setItem.bind(localStorage);
-localStorage.setItem = function(k, v) {
-  if (k === "wasl_users") {
-    try {
+const rawSet = localStorage.setItem.bind(localStorage);
+let syncing = false;
+localStorage.setItem = function(k, v){
+  if(k === "wasl_users" && !syncing){
+    try{
       const oldU = JSON.parse(localStorage.getItem(k) || "[]");
       const newU = JSON.parse(v);
-      newU.filter(u => !oldU.find(o => o.phone === u.phone))
-        .filter(u => u.type === "worker" || u.job)
-        .forEach(u => {
-          sb.from("providers").insert({
-            name:u.name, phone:u.phone, job:u.job||"",
-            area:u.area||"", image:u.photo||"", rating:"5.0"
-          }).then(r => console.log("Supabase:", r.error || "saved"));
-        });
-    } catch(e) {}
+      newU.filter(u => (u.type==="worker"||u.job) && !oldU.find(o=>o.phone===u.phone))
+        .forEach(u => sb.from("providers").insert({
+          name:u.name, phone:u.phone, job:u.job||"",
+          area:u.area||"", image:(u.photo&&u.photo.length<500000)?u.photo:"", rating:"5.0"
+        }).then(r=>console.log("insert", r.error||"ok")));
+      oldU.filter(o => (o.type==="worker"||o.job) && !newU.find(n=>n.phone===o.phone))
+        .forEach(o => sb.from("providers").delete().eq("phone", o.phone).then(r=>console.log("delete", r.error||"ok")));
+    }catch(e){}
   }
-  oldSet(k, v);
+  rawSet(k, v);
 };
-</script>
-  <script>
-// المسح يوصل لقاعدة البيانات
-(function () {
-  const prev = localStorage.setItem.bind(localStorage);
-  localStorage.setItem = function (k, v) {
-    if (k === "wasl_users") {
-      try {
-        const oldU = JSON.parse(localStorage.getItem(k) || "[]");
-        const newU = JSON.parse(v);
-        oldU
-          .filter(o => (o.type === "worker" || o.job) &&
-                       !newU.find(n => n.phone === o.phone))
-          .forEach(o => sb.from("providers").delete().eq("phone", o.phone));
-      } catch (e) {}
-    }
-    prev(k, v);
-  };
+(async () => {
+  const {data, error} = await sb.from("providers").select("*");
+  if(error || !data) return;
+  const current = JSON.parse(localStorage.getItem("wasl_users") || "[]");
+  const clients = current.filter(u => u.type !== "worker" && !u.job);
+  const workers = data.map(p => ({
+    id:p.phone, type:"worker", name:p.name, phone:p.phone,
+    address:p.area||"", job:p.job||"", area:p.area||"",
+    photo:p.image||"https://via.placeholder.com/150",
+    online:true, rating:parseFloat(p.rating)||5, ratings:0, blocked:false
+  }));
+  syncing = true;
+  users = [...clients, ...workers];
+  rawSet("wasl_users", JSON.stringify(users));
+  syncing = false;
+  render();
 })();
 </script>
 </body>
